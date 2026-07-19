@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  ui:
+    build:
+      context: ..
+      dockerfile: ui/Dockerfile.ui
+    container_name: gradio-ui
+    restart: unless-stopped
+    ports:
+      - "7860:7860"
+    environment:
+      API_URL: http://gateway:8000/api/v1
+      API_KEY: dev-api-key-123
+    depends_on:
+      - gateway
+    networks:
+      - internal
+
+networks:
+  internal:
+    driver: bridge

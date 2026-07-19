@@ -1,0 +1,94 @@
+
+cat > .gitignore << 'EOF'
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+pythonenv*
+
+# Project
+storage/
+data/
+logs/
+*.log
+*.db
+*.sqlite3
+*.sqlite
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+.bandit
+
+# Build
+dist/
+build/
+*.egg-info/
+*.egg
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Qdrant
+qdrant_storage/
+
+# MinIO
+minio_data/
+
+# Vector embeddings
+*.npy
+*.npz
+
+# Large files
+*.pdf
+*.docx
+*.pptx
+*.xlsx
+*.mp4
+*.avi
+*.mov
+*.wav
+*.mp3
+*.zip
+*.tar.gz
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Docker
+*.pid
+docker-compose.override.yml
+
+# Credentials
+*.pem
+*.credentials/*.json
+.venv/
+wsl$/
+=4.0.0
+credentials/

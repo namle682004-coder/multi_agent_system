@@ -1,0 +1,39 @@
+app:
+  name: qdrant-deploy
+
+replicaCount: 2
+
+image:
+  repository: yourregistry/qdrant-deploy
+  tag: latest
+  pullPolicy: Always
+
+service:
+  type: LoadBalancer
+
+ingress:
+  enabled: true
+  host: qdrant.yourdomain.com
+
+qdrant:
+  host: localhost
+
+redis:
+  url: redis://localhost:6379/0
+
+resources:
+  requests:
+    memory: "512Mi"
+    cpu: "250m"
+  limits:
+    memory: "1Gi"
+    cpu: "500m"
+
+autoscaling:
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+persistence:
+  size: 10Gi
+  storageClass: standard

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: qdrant-deploy
+description: Helm chart for deploying Qdrant vector store and FastAPI RAG service
+type: application
+version: 0.1.0
+appVersion: "latest"

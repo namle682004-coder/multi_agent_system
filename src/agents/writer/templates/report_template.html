@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: auto; padding: 40px; line-height: 1.6; }
+        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #34495e; margin-top: 30px; border-bottom: 1px solid #ecf0f1; padding-bottom: 5px; }
+        h3 { color: #7f8c8d; }
+        .executive-summary { background: #f8f9fa; padding: 20px; border-left: 4px solid #3498db; margin: 20px 0; }
+        .citation { color: #7f8c8d; font-size: 0.9em; }
+        .recommendation { background: #e8f4fd; padding: 10px 15px; border-radius: 5px; margin: 5px 0; }
+        @media print {
+            body { padding: 20px; }
+            .executive-summary { background: #f0f0f0; }
+        }
+    </style>
+</head>
+<body>
+    <h1>{{ title }}</h1>
+    
+    <div class="executive-summary">
+        <h2>Executive Summary</h2>
+        {{ executive_summary }}
+    </div>
+    
+    <h2>1. Introduction</h2>
+    {{ introduction }}
+    
+    <h2>2. Methodology</h2>
+    {{ methodology }}
+    
+    <h2>3. Findings</h2>
+    {{ findings }}
+    
+    <h2>4. Analysis</h2>
+    {{ analysis }}
+    
+    <h2>5. Recommendations</h2>
+    {{ recommendations }}
+    
+    <h2>6. Conclusion</h2>
+    {{ conclusion }}
+    
+    <h2>References</h2>
+    {{ references }}
+</body>
+</html>

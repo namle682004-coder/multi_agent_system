@@ -1,0 +1,12 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY ui/requirements.ui.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY src /app/src
+COPY ui/gradio /app/ui
+
+ENV PYTHONPATH=/app
+CMD ["python", "-m", "ui.gradio.app"]

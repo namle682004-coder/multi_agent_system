@@ -1,0 +1,19 @@
+from __future__ import annotations
+"""Structure Tool"""
+from typing import Dict, Any
+from src.agents.base_tool import BaseTool
+from src.shared.utils.logger import get_logger
+
+logger = get_logger(__name__)
+
+class StructureTool(BaseTool):
+    def get_name(self) -> str:
+        return "structure"
+    
+    def get_description(self) -> str:
+        return "Fix content structure"
+    
+    async def execute(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        content = params.get("content", "")
+        logger.info(f"Fixing structure...")
+        return {"structured_content": content, "changes": []}

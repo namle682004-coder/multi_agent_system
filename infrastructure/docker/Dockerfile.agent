@@ -1,0 +1,25 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+RUN mkdir -p /app/data/agent
+
+COPY pyproject.toml .
+RUN pip install --no-cache-dir pip --upgrade \
+    && pip install --no-cache-dir \
+        "fastapi>=0.100.0" \
+        "uvicorn[standard]>=0.23.0" \
+        "pydantic-settings>=2.0.0" \
+        "httpx>=0.25.0" \
+        "openai>=1.0.0" \
+        "boto3>=1.28.0"
+
+COPY src/ ./src/
+COPY config/ ./config/
+
+ENV AGENT_PERSISTENCE_DIR=/app/data/agent
+ENV PYTHONPATH=/app
+
+EXPOSE 8002
+
+CMD ["uvicorn", "src.agent_service.main:app", "--host", "0.0.0.0", "--port", "8002"]
