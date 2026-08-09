@@ -42,7 +42,7 @@ dependencies = [
 
 
     # === Qdrant & Vector DB ===
-    "qdrant-client==1.18.0",
+    "qdrant-client==1.19.0",
     "langchain-qdrant>=1.1.0",
 
     # === LangChain ===
